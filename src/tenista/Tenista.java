@@ -1,30 +1,52 @@
 package tenista;
 
 public class Tenista {
-	public int tipo; // 1 = amateur, 2 = semi, 3 = pro
-
-	public double calcularCuotaMensual() {
-		if (tipo == 1) { // Amateur
-			return 20.0;
-		} else if (tipo == 2) { // Semiprofesional
-			return 35.0;
-		} else if (tipo == 3) { // Profesional
-			return 50.0;
-		} else {
-			return 0;
-		}
+	
+	private TipoTenista tipo;
+	
+	public Tenista(TipoTenista tipo) {
+		this.tipo = tipo;
 	}
-
+	
+	public double calcularCuotaMensual() {
+		return tipo.calcularCuotaMensual();
+	}
+	
 	public String descripcion() {
-		if (tipo == 1) {
-			return "Tenista amateur";
-		} else if (tipo == 2) {
-			return "Tenista semiprofesional";
-
-		} else if (tipo == 3) {
-			return "Tenista profesional";
-		} else {
-			return "Tipo desconocido";
-		}
+		return tipo.descripcion();
+	}
+	
+	public enum TipoTenista {
+		AMATEUR {
+			public double calcularCuotaMensual() {
+				return 20;
+			}
+			
+			public String descripcion() {
+				return "Tenista amateur";
+			}
+		},
+		
+		SEMIPROFESIONAL {
+			public double calcularCuotaMensual() {
+				return 35;
+			}
+			
+			public String descripcion() {
+				return "Tenista semiprofesional";
+			}
+		},
+		
+		PROFESIONAL {
+			public double calcularCuotaMensual() {
+				return 50;
+			}
+			
+			public String descripcion() {
+				return "Tenista profesional";
+			}
+		};
+		public abstract double calcularCuotaMensual();
+		public abstract String descripcion();
 	}
 }

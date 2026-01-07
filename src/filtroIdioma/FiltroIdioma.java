@@ -1,13 +1,17 @@
 package filtroIdioma;
 
 public class FiltroIdioma {
+	private static final String ESPANOL = "ESP";
+	private static final String INGLES = "ENG";
+	private static final String FRANCES = "FRA";
+
 	public void mostrarMensajes(String idioma, int nivel) {
-		if ((idioma.toUpperCase().indexOf("ESP") > -1 && nivel >= 1)
-				|| (idioma.toUpperCase().indexOf("ENG") > -1 && nivel >= 2)
-				|| (idioma.toUpperCase().indexOf("FRA") > -1 && nivel >= 3)) {
-			System.out.println("Mensajes avanzados activados");
-		} else {
-			System.out.println("Mensajes básicos activados");
-		}
+
+		boolean esEspanol = idioma.toUpperCase().indexOf(ESPANOL) > -1;
+		final boolean esIngles = idioma.toUpperCase().indexOf(INGLES) > -1;
+		final boolean esFrances = idioma.toUpperCase().indexOf(FRANCES) > -1;
+		boolean nivelSuficiente = (esEspanol && nivel >= 1) || (esIngles && nivel >= 2) || (esFrances && nivel >= 3);
+
+		System.out.println(nivelSuficiente ? "Mensajes avanzados activados" : "Mensajes básicos activados");
 	}
 }
